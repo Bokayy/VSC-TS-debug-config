@@ -2,18 +2,16 @@
     "version": "0.2.0",
     "configurations": [
       {
-        "type": "node",                     // must be just "node"
+        "type": "node",
         "request": "launch",
-        "name": "Launch TS via ts-node",
-        "runtimeArgs": [
-          "-r",
-          "ts-node/register"                // loads ts-node so you can run TS directly
+        "name": "Launch TS via tsx",
+        "runtimeExecutable": "tsx",
+        "args": [
+          "${workspaceFolder}/${file}"
         ],
-        "args": [],                          // any args to pass to your script
-        "program": "${workspaceFolder}/${file}", // your TS file
         "cwd": "${workspaceFolder}",
-        "skipFiles": ["<node_internals>/**"], // hide internal Node files
-        "console": "integratedTerminal",      // or "internalConsole"
+        "skipFiles": ["<node_internals>/**"],
+        "console": "integratedTerminal",
         "internalConsoleOptions": "openOnSessionStart"
       },
 	  {
@@ -30,9 +28,6 @@
         }
     ]
   }
-  
-
-
 
 /*{
     // Use IntelliSense to learn about possible attributes.
